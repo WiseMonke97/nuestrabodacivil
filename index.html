@@ -337,10 +337,11 @@
     .page-scroll-inner {
       height: 100%;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 26px 22px 24px 28px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: safe center;
       background-image:
         radial-gradient(circle at 90% 10%, rgba(203, 184, 223, 0.14), transparent 36%),
         radial-gradient(circle at 12% 90%, rgba(108, 140, 116, 0.12), transparent 36%);
@@ -360,6 +361,22 @@
     /* =========================================================
        PÁGINA 1: PORTADA CON MARCO Y ANIMALES CLICKEABLES
     ========================================================= */
+    .hero-page-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+    }
+
+    .hero-aspect-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 100%;
+    }
+
     .hero-frame-bg {
       position: absolute;
       inset: 0;
@@ -868,6 +885,83 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* =========================================================
+       OPTIMIZACIÓN PARA PANTALLAS MÓVILES
+    ========================================================= */
+    @media (max-width: 520px) {
+      body {
+        justify-content: flex-start;
+        padding: 10px 8px 16px;
+      }
+
+      .envelope-physical {
+        padding: 40px 18px 28px;
+      }
+
+      .envelope-names {
+        font-size: clamp(2.35rem, 11vw, 3rem);
+      }
+
+      .music-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 6px 11px;
+        font-size: 0.74rem;
+      }
+
+      .book-stage {
+        gap: 9px;
+      }
+
+      .book-viewport {
+        aspect-ratio: auto;
+        height: min(76dvh, 600px);
+        min-height: 460px;
+      }
+
+      .page-scroll-inner {
+        padding: 20px 16px 20px 22px;
+        justify-content: flex-start;
+      }
+
+      .hero-aspect-box {
+        width: auto;
+        height: 100%;
+        max-width: 100%;
+      }
+
+      .hero-content {
+        padding: 17% 16% 16%;
+      }
+
+      .hero-names {
+        font-size: clamp(1.95rem, 8.5vw, 2.9rem);
+      }
+
+      .section-title {
+        font-size: 1.48rem;
+      }
+
+      .secret-pill {
+        font-size: 0.74rem;
+        padding: 8px 10px;
+      }
+
+      .book-controls {
+        padding: 6px 8px;
+        gap: 6px;
+      }
+
+      .nav-btn {
+        padding: 7px 11px;
+        font-size: 0.76rem;
+      }
+
+      .page-dots {
+        gap: 5px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -914,38 +1008,42 @@
 
       <!-- PÁGINA 1: PORTADA + ANIMALES CAMUFLADOS CLICKEABLES -->
       <section class="book-page" data-page="0" aria-label="Portada">
-        <img
-          src="./marco-talavera-bosque.jpg"
-          alt="Marco ilustrado estilo talavera mexicana y bosque místico en tonos verdes y lilas"
-          class="hero-frame-bg"
-        />
+        <div class="hero-page-wrap">
+          <div class="hero-aspect-box">
+            <img
+              src="./marco-talavera-bosque.jpg"
+              alt="Marco ilustrado estilo talavera mexicana y bosque místico en tonos verdes y lilas"
+              class="hero-frame-bg"
+            />
 
-        <!-- Botones ocultos sobre la petirroja y el zorro -->
-        <button
-          id="spotRobin"
-          class="animal-hotspot hotspot-robin"
-          type="button"
-          aria-label="Petirroja escondida"
-          title="¿Qué se esconde aquí?"></button>
-        <button
-          id="spotFox"
-          class="animal-hotspot hotspot-fox"
-          type="button"
-          aria-label="Zorro americano escondido"
-          title="¿Qué se esconde aquí?"></button>
+            <!-- Botones ocultos sobre la petirroja y el zorro -->
+            <button
+              id="spotRobin"
+              class="animal-hotspot hotspot-robin"
+              type="button"
+              aria-label="Petirroja escondida"
+              title="¿Qué se esconde aquí?"></button>
+            <button
+              id="spotFox"
+              class="animal-hotspot hotspot-fox"
+              type="button"
+              aria-label="Zorro americano escondido"
+              title="¿Qué se esconde aquí?"></button>
 
-        <div class="hero-content">
-          <p class="hero-kicker">Nuestra Boda Civil</p>
-          <h2 class="hero-names">
-            Amairani
-            <span class="hero-amp">&amp;</span>
-            Eduardo
-          </h2>
-          <div class="hero-divider" aria-hidden="true"></div>
-          <p id="heroPhrase" class="hero-phrase"></p>
-          <div id="heroDate" class="hero-date"></div>
-          <div id="heroTime" class="hero-time"></div>
-          <p id="heroVenue" class="hero-venue"></p>
+            <div class="hero-content">
+              <p class="hero-kicker">Nuestra Boda Civil</p>
+              <h2 class="hero-names">
+                Amairani
+                <span class="hero-amp">&amp;</span>
+                Eduardo
+              </h2>
+              <div class="hero-divider" aria-hidden="true"></div>
+              <p id="heroPhrase" class="hero-phrase"></p>
+              <div id="heroDate" class="hero-date"></div>
+              <div id="heroTime" class="hero-time"></div>
+              <p id="heroVenue" class="hero-venue"></p>
+            </div>
+          </div>
         </div>
       </section>
 
