@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Boda Civil · Amairani &amp; Eduardo</title>
+  <meta name="description" content="Sábado 27 de marzo · Salón Terraza Arcángeles, Celaya, Guanajuato. Acompáñanos a festejar la culminación de nuestro amor." />
+  <meta name="theme-color" content="#1b3a2b" />
+
+  <!-- Vista previa al compartir por WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nuestra Boda Civil · Amairani &amp; Eduardo" />
+  <meta property="og:description" content="Sábado 27 de marzo · Salón Terraza Arcángeles, Celaya, Gto. Toca el sello para abrir nuestro libro." />
+  <meta property="og:image" content="./marco-talavera-bosque.jpg" />
+
+  <!-- Tipografías editoriales y caligráficas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --forest-deep: #183426;
+      --forest-mid: #2c523d;
+      --sage: #6c8c74;
+      --sage-soft: #dfe8df;
+      --lilac-deep: #5c4373;
+      --lilac-mid: #8b6ca8;
+      --lilac-soft: #cbb8df;
+      --lilac-mist: #f3edf8;
+      --cream: #fbf8f1;
+      --cream-card: #fffdf8;
+      --ink: #24332a;
+      --ink-muted: #55665b;
+      --gold-soft: #c5a869;
+      --shadow-book: 0 22px 52px rgba(24, 52, 38, 0.22);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #e6ebe3;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(139, 108, 168, 0.14), transparent 44%),
+        radial-gradient(circle at 88% 28%, rgba(108, 140, 116, 0.18), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(139, 108, 168, 0.12), transparent 50%);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: 12px 10px;
+    }
+
+    /* =========================================================
+       TEXTURA DE PAPEL Y SOBRE INICIAL CON RELIEVE
+    ========================================================= */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background-color: #162e22;
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(47, 87, 65, 0.65), rgba(17, 37, 27, 0.96) 75%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.04) 0px, rgba(0, 0, 0, 0.04) 2px, transparent 2px, transparent 7px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      color: var(--cream);
+      transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s ease;
+    }
+
+    /* Ruido sutil tipo fibra de papel algodón */
+    .envelope-overlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+    }
+
+    .envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .envelope-physical {
+      position: relative;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 22px;
+      padding: 48px 24px 36px;
+      background:
+        linear-gradient(160deg, #254b38 0%, #1a3829 55%, #142c20 100%);
+      border: 1px solid rgba(203, 184, 223, 0.34);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -18px 36px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+    }
+
+    /* Solapa superior triangular del sobre */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 118px;
+      background: linear-gradient(180deg, rgba(48, 92, 69, 0.92), rgba(25, 55, 40, 0.96));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(203, 184, 223, 0.22);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+    }
+
+    /* Esquinas ornamentales sutiles */
+    .envelope-corner {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid rgba(203, 184, 223, 0.28);
+      pointer-events: none;
+    }
+    .envelope-corner.tl { top: 12px; left: 12px; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+    .envelope-corner.tr { top: 12px; right: 12px; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+    .envelope-corner.bl { bottom: 12px; left: 12px; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
+    .envelope-corner.br { bottom: 12px; right: 12px; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+
+    .envelope-inner {
+      position: relative;
+      z-index: 2;
+      margin-top: 26px;
+    }
+
+    .envelope-kicker {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      color: var(--lilac-soft);
+      margin-bottom: 8px;
+    }
+
+    .envelope-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.15rem;
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--cream);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      margin-bottom: 6px;
+    }
+
+    .envelope-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: #d7e4da;
+      margin-bottom: 26px;
+    }
+
+    /* Sello de lacre con relieve realista */
+    .wax-seal-btn {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: none;
+      background:
+        radial-gradient(circle at 32% 28%, #d2bce7 0%, #9b7bb9 36%, #6f4f8d 74%, #4f3567 100%);
+      color: var(--cream);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.48),
+        0 0 0 5px rgba(155, 123, 185, 0.24),
+        inset 0 3px 8px rgba(255, 255, 255, 0.42),
+        inset 0 -6px 12px rgba(42, 23, 59, 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: pulseSeal 2.6s infinite ease-in-out;
+    }
+
+    .wax-seal-btn::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(251, 248, 241, 0.38);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .wax-seal-btn:hover,
+    .wax-seal-btn:active {
+      transform: scale(1.06);
+    }
+
+    .wax-seal-monogram {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(35, 18, 50, 0.65);
+    }
+
+    .wax-seal-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.94;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .envelope-hint {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--lilac-soft);
+      opacity: 0.92;
+    }
+
+    /* =========================================================
+       BOTÓN FLOTANTE DE MÚSICA
+    ========================================================= */
+    .music-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 900;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 108, 168, 0.35);
+      background: rgba(251, 248, 241, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--forest-deep);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(24, 52, 38, 0.16);
+    }
+
+    .music-toggle.visible {
+      display: inline-flex;
+    }
+
+    /* =========================================================
+       LIBRO INTERACTIVO 3D
+    ========================================================= */
+    .book-stage {
+      width: 100%;
+      max-width: 470px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .book-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      perspective: 1800px;
+    }
+
+    .book-page {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px 20px 20px 8px;
+      background-color: var(--cream-card);
+      box-shadow: var(--shadow-book);
+      transform-origin: left center;
+      transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.45s ease;
+      backface-visibility: hidden;
+      overflow: hidden;
+      border: 1px solid rgba(108, 140, 116, 0.25);
+    }
+
+    /* Sombra del lomo del libro en el borde izquierdo */
+    .book-page::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 20px;
+      background: linear-gradient(90deg, rgba(24, 52, 38, 0.15), rgba(24, 52, 38, 0.04) 45%, transparent);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .book-page.is-flipped {
+      transform: rotateY(-172deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .book-page.is-upcoming {
+      transform: rotateY(0deg);
+    }
+
+    .page-scroll-inner {
+      height: 100%;
+      overflow-y: auto;
+      padding: 26px 22px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-image:
+        radial-gradient(circle at 90% 10%, rgba(203, 184, 223, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 90%, rgba(108, 140, 116, 0.12), transparent 36%);
+    }
+
+    /* Barra superior decorativa estilo talavera en páginas internas */
+    .page-talavera-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--forest-mid), var(--lilac-mid), var(--sage), var(--lilac-deep));
+      z-index: 6;
+    }
+
+    /* =========================================================
+       PÁGINA 1: PORTADA CON MARCO Y ANIMALES CLICKEABLES
+    ========================================================= */
+    .hero-frame-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18% 17% 17%;
+    }
+
+    .hero-kicker {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.68rem, 2.3vw, 0.84rem);
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--lilac-deep);
+      margin-bottom: 4px;
+    }
+
+    .hero-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.25rem, 8.8vw, 3.35rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--forest-deep);
+      margin: 2px 0 8px;
+    }
+
+    .hero-amp {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 4.2vw, 1.65rem);
+      color: var(--lilac-mid);
+      margin: 1px 0;
+    }
+
+    .hero-divider {
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--lilac-mid), transparent);
+      margin: 5px auto 9px;
+    }
+
+    .hero-phrase {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(0.84rem, 2.9vw, 1.02rem);
+      line-height: 1.38;
+      color: var(--ink);
+      max-width: 265px;
+      margin-bottom: 10px;
+    }
+
+    .hero-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.95rem, 3.4vw, 1.16rem);
+      font-weight: 700;
+      color: var(--forest-deep);
+    }
+
+    .hero-time {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.82rem, 2.7vw, 0.94rem);
+      color: var(--lilac-deep);
+      font-weight: 600;
+    }
+
+    .hero-venue {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.82rem, 2.8vw, 0.98rem);
+      font-weight: 600;
+      color: var(--forest-mid);
+      margin-top: 2px;
+    }
+
+    /* Zonas clickeables sobre la petirroja (arriba der.) y el zorro (abajo izq.) */
+    .animal-hotspot {
+      position: absolute;
+      z-index: 8;
+      width: 11%;
+      height: 9%;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .animal-hotspot.found {
+      border-color: rgba(139, 108, 168, 0.72);
+      box-shadow: 0 0 14px rgba(139, 108, 168, 0.48);
+      background: rgba(243, 237, 248, 0.2);
+    }
+
+    .hotspot-robin {
+      left: 86%;
+      top: 19%;
+    }
+
+    .hotspot-fox {
+      left: 12%;
+      top: 84%;
+    }
+
+    /* Pista discreta en la portada */
+    .secret-pill {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(223, 232, 223, 0.85), rgba(243, 237, 248, 0.9));
+      border: 1px solid rgba(139, 108, 168, 0.28);
+      border-radius: 14px;
+      padding: 9px 14px;
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--forest-deep);
+    }
+
+    .secret-pill strong {
+      color: var(--lilac-deep);
+    }
+
+    /* =========================================================
+       TIPOGRAFÍA Y ELEMENTOS DE PÁGINAS INTERNAS
+    ========================================================= */
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--lilac-mid);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--forest-deep);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 8px 0 20px;
+    }
+
+    .countdown-item {
+      background: linear-gradient(180deg, var(--lilac-mist), #ffffff);
+      border: 1px solid rgba(139, 108, 168, 0.24);
+      border-radius: 12px;
+      padding: 11px 4px;
+      text-align: center;
+    }
+
+    .countdown-num {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--forest-deep);
+      line-height: 1.1;
+    }
+
+    .countdown-lbl {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--lilac-deep);
+    }
+
+    /* Botones */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--forest-deep), var(--forest-mid));
+      color: var(--cream);
+      box-shadow: 0 8px 18px rgba(24, 52, 38, 0.22);
+    }
+
+    .btn-lilac {
+      background: linear-gradient(135deg, var(--lilac-deep), var(--lilac-mid));
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(92, 67, 115, 0.22);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--forest-deep);
+      border: 1.5px solid var(--sage);
+    }
+
+    /* Mapa */
+    .venue-pill {
+      background: var(--sage-soft);
+      color: var(--forest-deep);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+
+    .map-frame-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(108, 140, 116, 0.3);
+      margin-bottom: 10px;
+      background: #e6ece6;
+      height: 158px;
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* RSVP */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--forest-deep);
+      margin-bottom: 4px;
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1.5px solid #ced9cf;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--lilac-mid);
+      box-shadow: 0 0 0 3px rgba(139, 108, 168, 0.16);
+    }
+
+    .attendance-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .attendance-option input { display: none; }
+
+    .attendance-option span {
+      display: block;
+      text-align: center;
+      padding: 9px 8px;
+      border-radius: 11px;
+      border: 1.5px solid #ced9cf;
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .attendance-option input:checked + span {
+      border-color: var(--lilac-deep);
+      background: var(--lilac-mist);
+      color: var(--lilac-deep);
+    }
+
+    .form-feedback {
+      font-size: 0.8rem;
+      text-align: center;
+      color: var(--lilac-deep);
+      min-height: 1.1em;
+    }
+
+    /* QR Fotos */
+    .qr-box {
+      max-width: 190px;
+      margin: 0 auto 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px dashed var(--lilac-soft);
+      box-shadow: inset 0 0 0 4px var(--cream);
+      text-align: center;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .login-notice {
+      background: var(--lilac-mist);
+      border: 1px solid rgba(139, 108, 168, 0.32);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      color: var(--lilac-deep);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    /* Despedida y cita final */
+    .farewell-wrap {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .farewell-ornament {
+      font-size: 1.35rem;
+      letter-spacing: 0.35em;
+      color: var(--lilac-mid);
+    }
+
+    .farewell-message {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.18rem;
+      line-height: 1.55;
+      color: var(--ink);
+      max-width: 320px;
+    }
+
+    .farewell-quote-box {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(223, 232, 223, 0.55), rgba(243, 237, 248, 0.85));
+      border: 1px solid rgba(139, 108, 168, 0.3);
+    }
+
+    .farewell-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--forest-deep);
+      margin-bottom: 4px;
+    }
+
+    .farewell-author {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lilac-deep);
+      font-weight: 600;
+    }
+
+    .farewell-sign {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      color: var(--forest-mid);
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       CONTROLES DE NAVEGACIÓN DEL LIBRO
+    ========================================================= */
+    .book-controls {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 253, 248, 0.9);
+      border: 1px solid rgba(108, 140, 116, 0.28);
+      border-radius: 999px;
+      padding: 7px 10px;
+      box-shadow: 0 8px 20px rgba(24, 52, 38, 0.1);
+    }
+
+    .nav-btn {
+      background: var(--forest-deep);
+      color: var(--cream);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .nav-btn:not(:disabled):active {
+      transform: scale(0.96);
+    }
+
+    .page-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .page-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c4d0c5;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .page-dot.active {
+      background: var(--lilac-deep);
+      transform: scale(1.32);
+    }
+
+    /* Toast flotante para el hallazgo de los animales */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 1200;
+      background: var(--forest-deep);
+      color: var(--cream);
+      border: 1px solid var(--lilac-soft);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio de fondo (se activa al abrir el sello de lacre) -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <button id="musicToggleBtn" class="music-toggle" type="button" aria-label="Pausar o reproducir música">
+    <span id="musicIcon">🎵</span>
+    <span id="musicLabel">Música</span>
+  </button>
+
+  <!-- =========================================================
+       SOBRE DE APERTURA CON TEXTURA Y SELLO EN RELIEVE
+  ========================================================= -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-label="Abrir invitación de boda">
+    <div class="envelope-physical">
+      <div class="envelope-flap" aria-hidden="true"></div>
+      <div class="envelope-corner tl" aria-hidden="true"></div>
+      <div class="envelope-corner tr" aria-hidden="true"></div>
+      <div class="envelope-corner bl" aria-hidden="true"></div>
+      <div class="envelope-corner br" aria-hidden="true"></div>
+
+      <div class="envelope-inner">
+        <p class="envelope-kicker">Nuestra Boda Civil</p>
+        <h1 class="envelope-names">Amairani &amp; Eduardo</h1>
+        <p class="envelope-sub">Sábado 27 de marzo · Celaya, Guanajuato</p>
+
+        <button id="openEnvelopeBtn" class="wax-seal-btn" type="button" aria-label="Toca el sello para abrir el libro">
+          <span class="wax-seal-monogram">A &amp; E</span>
+          <span class="wax-seal-label">Abrir</span>
+        </button>
+
+        <p class="envelope-hint">Toca el sello de lacre para abrir nuestra historia</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIBRO INTERACTIVO DE 5 PÁGINAS
+  ========================================================= -->
+  <main class="book-stage">
+    <div id="bookViewport" class="book-viewport">
+
+      <!-- PÁGINA 1: PORTADA + ANIMALES CAMUFLADOS CLICKEABLES -->
+      <section class="book-page" data-page="0" aria-label="Portada">
+        <img
+          src="./marco-talavera-bosque.jpg"
+          alt="Marco ilustrado estilo talavera mexicana y bosque místico en tonos verdes y lilas"
+          class="hero-frame-bg"
+        />
+
+        <!-- Botones ocultos sobre la petirroja y el zorro -->
+        <button
+          id="spotRobin"
+          class="animal-hotspot hotspot-robin"
+          type="button"
+          aria-label="Petirroja escondida"
+          title="¿Qué se esconde aquí?"></button>
+        <button
+          id="spotFox"
+          class="animal-hotspot hotspot-fox"
+          type="button"
+          aria-label="Zorro americano escondido"
+          title="¿Qué se esconde aquí?"></button>
+
+        <div class="hero-content">
+          <p class="hero-kicker">Nuestra Boda Civil</p>
+          <h2 class="hero-names">
+            Amairani
+            <span class="hero-amp">&amp;</span>
+            Eduardo
+          </h2>
+          <div class="hero-divider" aria-hidden="true"></div>
+          <p id="heroPhrase" class="hero-phrase"></p>
+          <div id="heroDate" class="hero-date"></div>
+          <div id="heroTime" class="hero-time"></div>
+          <p id="heroVenue" class="hero-venue"></p>
+        </div>
+      </section>
+
+      <!-- PÁGINA 2: CUENTA REGRESIVA Y CALENDARIO -->
+      <section class="book-page" data-page="1" aria-label="Agenda la fecha">
+        <div class="page-talavera-bar"></div>
+        <div class="page-scroll-inner">
+          <p class="section-eyebrow">Capítulo I · El Gran Día</p>
+          <h3 class="section-title">Agenda la Fecha</h3>
+          <p class="section-desc">Cada segundo nos acerca más a celebrar este momento contigo.</p>
+
+          <div class="countdown-grid" aria-label="Cuenta regresiva">
+            <div class="countdown-item">
+              <span id="cdDays" class="countdown-num">--</span>
+              <span class="countdown-lbl">Días</span>
+            </div>
+            <div class="countdown-item">
+              <span id="cdHours" class="countdown-num">--</span>
+              <span class="countdown-lbl">Horas</span>
+            </div>
+            <div class="countdown-item">
+              <span id="cdMins" class="countdown-num">--</span>
+              <span class="countdown-lbl">Min</span>
+            </div>
+            <div class="countdown-item">
+              <span id="cdSecs" class="countdown-num">--</span>
+              <span class="countdown-lbl">Seg</span>
+            </div>
+          </div>
+
+          <div class="btn-stack">
+            <button id="downloadIcsBtn" class="btn btn-primary" type="button">
+              📅 Guardar en Calendario (.ics)
+            </button>
+            <a id="googleCalLink" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+              🗓️ Agregar a Google Calendar
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 3: UBICACIÓN GOOGLE MAPS -->
+      <section class="book-page" data-page="2" aria-label="Ubicación del salón">
+        <div class="page-talavera-bar"></div>
+        <div class="page-scroll-inner">
+          <p class="section-eyebrow">Capítulo II · El Lugar</p>
+          <h3 class="section-title">Ubicación del Salón</h3>
+          <div class="venue-pill">
+            <strong id="venueName">Salón Terraza Arcángeles</strong><br />
+            <span id="venueCity">Celaya, Guanajuato</span>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              id="mapsIframe"
+              title="Mapa de Salón Terraza Arcángeles en Celaya, Guanajuato"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="">
+            </iframe>
+          </div>
+
+          <a id="mapsBtn" class="btn btn-lilac" href="#" target="_blank" rel="noopener noreferrer">
+            📍 Abrir en Google Maps
+          </a>
+
+          <p class="login-notice" style="margin-top: 10px; margin-bottom: 0;">
+            🏊‍♂️ <strong>Tip para disfrutar aún más:</strong> el salón cuenta con <strong>alberca</strong>, así que si gustan pueden traer ropa extra o traje de baño para refrescarse.
+          </p>
+        </div>
+      </section>
+
+      <!-- PÁGINA 4: CONFIRMACIÓN RSVP POR WHATSAPP -->
+      <section class="book-page" data-page="3" aria-label="Confirmación de asistencia">
+        <div class="page-talavera-bar"></div>
+        <div class="page-scroll-inner">
+          <p class="section-eyebrow">Capítulo III · Tu Lugar</p>
+          <h3 class="section-title">Confirma tu Asistencia</h3>
+
+          <form id="rsvpForm" class="rsvp-form" novalidate>
+            <div>
+              <label class="field-label" for="guestName">Nombre completo o familia</label>
+              <input id="guestName" class="field-input" type="text" placeholder="Ej. Familia Ramírez López" required />
+            </div>
+
+            <div>
+              <span class="field-label">¿Nos acompañas?</span>
+              <div class="attendance-toggle">
+                <label class="attendance-option">
+                  <input type="radio" name="attendance" value="Sí, confirmo mi asistencia" checked />
+                  <span>✨ Sí, ahí estaré</span>
+                </label>
+                <label class="attendance-option">
+                  <input type="radio" name="attendance" value="No podré asistir, pero les deseo lo mejor" />
+                  <span>💌 No podré ir</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="attendeesCountWrap">
+              <label class="field-label" for="guestCount">Número de personas</label>
+              <select id="guestCount" class="field-select">
+                <option value="1 persona" selected>1 persona</option>
+                <option value="2 personas">2 personas</option>
+                <option value="3 personas">3 personas</option>
+                <option value="4 personas">4 personas</option>
+                <option value="5 personas">5 personas</option>
+              </select>
+            </div>
+
+            <div id="attendeesNamesWrap">
+              <label class="field-label" for="guestAttendees">Nombres para personalizar su lugar</label>
+              <textarea id="guestAttendees" class="field-textarea" rows="2" placeholder="Ej. Carlos Ramírez, Sofía López..."></textarea>
+              <p style="font-size: 0.72rem; color: var(--ink-muted); margin-top: 3px; line-height: 1.35;">
+                Queremos preparar con mucho cariño un lugar personalizado en la mesa para cada uno; por favor escribe el nombre de quienes nos acompañan.
+              </p>
+            </div>
+
+            <div>
+              <label class="field-label" for="guestNote">Mensaje para los novios (opcional)</label>
+              <textarea id="guestNote" class="field-textarea" rows="2" placeholder="Buenos deseos o canción que no puede faltar..."></textarea>
+            </div>
+
+            <label class="login-notice" style="display: flex; align-items: flex-start; gap: 9px; text-align: left; cursor: pointer; margin-bottom: 2px; padding: 8px 11px; font-size: 0.75rem;">
+              <input id="deadlineCheck" type="checkbox" required style="margin-top: 2px; accent-color: var(--lilac-deep); width: 16px; height: 16px; flex-shrink: 0;" />
+              <span>
+                Entiendo que por cuestiones de logística, es necesario confirmar esta invitación antes del <strong>31 de enero de 2027</strong>.
+              </span>
+            </label>
+
+            <button class="btn btn-primary" type="submit">
+              💬 Confirmar por WhatsApp
+            </button>
+            <p id="rsvpFeedback" class="form-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- PÁGINA 5: QR ÁLBUM DE FOTOS COMPARTIDAS -->
+      <section class="book-page" data-page="4" aria-label="Álbum de fotos compartidas">
+        <div class="page-talavera-bar"></div>
+        <div class="page-scroll-inner">
+          <p class="section-eyebrow">Capítulo IV · Recuerdos</p>
+          <h3 class="section-title">Álbum de Fotos</h3>
+          <p class="section-desc" style="margin-bottom: 12px;">
+            Apreciaremos muchísimo ver los recuerdos que tienes de nosotros en este día tan especial. Escanea el QR para compartir tus fotos.
+          </p>
+
+          <div id="qrContainer" class="qr-box"></div>
+
+          <p class="login-notice">
+            🔐 <strong>Aviso:</strong> es necesario <strong>iniciar sesión</strong> en la aplicación para poder ver y subir tus fotografías.
+          </p>
+
+          <div id="qrActionWrap" class="btn-stack" style="display:none;">
+            <a id="albumLinkBtn" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+              📸 Ir al Álbum de Fotos
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 6: DESPEDIDA Y CITA DE ANJU Y KAFEI -->
+      <section class="book-page" data-page="5" aria-label="Despedida">
+        <div class="page-talavera-bar"></div>
+        <div class="page-scroll-inner">
+          <div class="farewell-wrap">
+            <p class="section-eyebrow">Epílogo · Gracias</p>
+            <div class="farewell-ornament" aria-hidden="true">✦ ❀ ✦</div>
+
+            <p class="farewell-message">
+              “Con el corazón rebosante de amor y gratitud, queremos agradecerles por compartir este día con nosotros.”
+            </p>
+
+            <blockquote class="farewell-quote-box">
+              <p class="farewell-quote">“Recibiremos el amanecer… juntos.”</p>
+              <footer class="farewell-author">— Anju y Kafei (TLOZ:MM)</footer>
+            </blockquote>
+
+            <p class="farewell-sign">Amairani &amp; Eduardo</p>
+
+            <button id="backToCoverBtn" class="btn btn-outline" type="button" style="max-width: 220px;">
+              ↺ Volver a la portada
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- PISTA INTERACTIVA DEL BOSQUE -->
+    <div id="secretCounter" class="secret-pill">
+      🌿 <strong>Juego del bosque:</strong> hay una <strong>petirroja</strong> y un <strong>zorro</strong> camuflados en la portada — ¡tócalos si los encuentras! (<span id="foundCount">0</span>/2)
+    </div>
+
+    <!-- CONTROLES DE PÁGINA TIPO LIBRO -->
+    <nav class="book-controls" aria-label="Navegación de páginas del libro">
+      <button id="prevPageBtn" class="nav-btn" type="button">← Anterior</button>
+      <div id="pageDots" class="page-dots" aria-label="Indicador de página"></div>
+      <button id="nextPageBtn" class="nav-btn" type="button">Siguiente →</button>
+    </nav>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================
+       CONFIGURACIÓN FÁCIL DE EDITAR
+  ========================================================= -->
+  <script>
+    const CONFIG = {
+      novios: "Amairani & Eduardo",
+      fraseEspecial:
+        "Con el corazón lleno de alegría, te invitamos a festejar con nosotros la culminación de nuestro amor.",
+      fechaTexto: "Sábado, 27 de Marzo de 2027",
+      horaTexto: "15:00 hrs", // <-- Edita aquí la hora exacta del evento
+      fechaInicioISO: "2027-03-27T15:00:00-06:00",
+      duracionHoras: 6,
+
+      lugarNombre: "Salón Terraza Arcángeles",
+      lugarCiudad: "Celaya, Guanajuato",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Terraza+Arcangeles+Celaya+Guanajuato",
+      mapsEmbedQuery: "Terraza Arcángeles, Celaya, Guanajuato",
+
+      // Número de WhatsApp para recibir confirmaciones (521 + 10 dígitos en México):
+      whatsappNumero: "5214613776121",
+
+      // Música de fondo (coloca tu archivo MP3 en esta carpeta como "cancion.mp3"):
+      cancionUrl: "./cancion.mp3",
+
+      // Código QR del álbum de fotos compartidas:
+      qrImagenUrl: "./qr-fotos.png",
+      // Opcional: si también quieres mostrar el botón directo, pega aquí la URL del álbum:
+      albumFotosUrl: ""
+    };
+
+    // =========================================================
+    // TEXTOS INICIALES Y MAPA
+    // =========================================================
+    document.getElementById("heroPhrase").textContent = CONFIG.fraseEspecial;
+    document.getElementById("heroDate").textContent = CONFIG.fechaTexto;
+    document.getElementById("heroTime").textContent = CONFIG.horaTexto;
+    document.getElementById("heroVenue").textContent = `${CONFIG.lugarNombre} · ${CONFIG.lugarCiudad}`;
+    document.getElementById("venueName").textContent = CONFIG.lugarNombre;
+    document.getElementById("venueCity").textContent = CONFIG.lugarCiudad;
+
+    document.getElementById("mapsBtn").href = CONFIG.mapsUrl;
+    document.getElementById("mapsIframe").src =
+      `https://www.google.com/maps?q=${encodeURIComponent(CONFIG.mapsEmbedQuery)}&output=embed`;
+
+    // =========================================================
+    // MÚSICA DE FONDO + APERTURA DEL SOBRE
+    // =========================================================
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicLabel = document.getElementById("musicLabel");
+    let musicAvailable = false;
+    let isPlaying = false;
+
+    if (CONFIG.cancionUrl) {
+      bgMusic.src = CONFIG.cancionUrl;
+      bgMusic.addEventListener("canplaythrough", () => {
+        musicAvailable = true;
+      });
+      bgMusic.addEventListener("error", () => {
+        musicAvailable = false;
+        musicToggleBtn.classList.remove("visible");
+      });
+    }
+
+    function updateMusicUI() {
+      musicIcon.textContent = isPlaying ? "⏸" : "🎵";
+      musicLabel.textContent = isPlaying ? "Pausar" : "Música";
+    }
+
+    musicToggleBtn.addEventListener("click", () => {
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          updateMusicUI();
+        }).catch(() => {});
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        updateMusicUI();
+      }
+    });
+
+    const envelopeOverlay = document.getElementById("envelopeOverlay");
+    document.getElementById("openEnvelopeBtn").addEventListener("click", () => {
+      envelopeOverlay.classList.add("opened");
+      if (CONFIG.cancionUrl) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicAvailable = true;
+          musicToggleBtn.classList.add("visible");
+          updateMusicUI();
+        }).catch(() => {
+          if (musicAvailable) {
+            musicToggleBtn.classList.add("visible");
+          }
+        });
+      }
+    });
+
+    // =========================================================
+    // MOTOR DE PÁGINAS TIPO LIBRO 3D + SWIPE MÓVIL
+    // =========================================================
+    const pages = Array.from(document.querySelectorAll(".book-page"));
+    const prevBtn = document.getElementById("prevPageBtn");
+    const nextBtn = document.getElementById("nextPageBtn");
+    const dotsWrap = document.getElementById("pageDots");
+    const secretCounter = document.getElementById("secretCounter");
+    let currentPage = 0;
+
+    pages.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.className = "page-dot";
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Ir a página ${idx + 1}`);
+      dot.addEventListener("click", () => goToPage(idx));
+      dotsWrap.appendChild(dot);
+    });
+
+    const dots = Array.from(dotsWrap.querySelectorAll(".page-dot"));
+
+    function renderBook() {
+      pages.forEach((page, idx) => {
+        page.style.zIndex = String(pages.length - idx);
+        page.classList.toggle("is-flipped", idx < currentPage);
+      });
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentPage);
+      });
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === pages.length - 1;
+      secretCounter.style.display = currentPage === 0 ? "block" : "none";
+    }
+
+    function goToPage(index) {
+      currentPage = Math.max(0, Math.min(pages.length - 1, index));
+      renderBook();
+    }
+
+    prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
+    nextBtn.addEventListener("click", () => goToPage(currentPage + 1));
+    document.getElementById("backToCoverBtn").addEventListener("click", () => goToPage(0));
+
+    // Soporte para deslizar con el dedo (swipe) en WhatsApp / móvil
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const bookViewport = document.getElementById("bookViewport");
+
+    bookViewport.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    bookViewport.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) goToPage(currentPage + 1);
+        else goToPage(currentPage - 1);
+      }
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") goToPage(currentPage + 1);
+      if (e.key === "ArrowLeft") goToPage(currentPage - 1);
+    });
+
+    renderBook();
+
+    // =========================================================
+    // EASTER EGG: PETIRROJA Y ZORRO CLICKEABLES
+    // =========================================================
+    const foundAnimals = new Set();
+    const toastEl = document.getElementById("toast");
+    const foundCountEl = document.getElementById("foundCount");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+    }
+
+    function registerDiscovery(id, el, label) {
+      foundAnimals.add(id);
+      el.classList.add("found");
+      foundCountEl.textContent = String(foundAnimals.size);
+
+      if (foundAnimals.size === 2) {
+        showToast(`✨ ¡Encontraste a ambos guardianes del bosque (${label})! (2/2)`);
+      } else {
+        showToast(`${label} (1/2) — ¡Falta uno por descubrir!`);
+      }
+    }
+
+    document.getElementById("spotRobin").addEventListener("click", (e) => {
+      registerDiscovery("robin", e.currentTarget, "🐦 ¡Encontraste a la petirroja camuflada!");
+    });
+
+    document.getElementById("spotFox").addEventListener("click", (e) => {
+      registerDiscovery("fox", e.currentTarget, "🦊 ¡Encontraste al zorro americano!");
+    });
+
+    // =========================================================
+    // CUENTA REGRESIVA
+    // =========================================================
+    const targetTime = new Date(CONFIG.fechaInicioISO).getTime();
+
+    function updateCountdown() {
+      const diff = targetTime - Date.now();
+      if (diff <= 0) {
+        ["cdDays", "cdHours", "cdMins", "cdSecs"].forEach((id) => {
+          document.getElementById(id).textContent = "00";
+        });
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // =========================================================
+    // CALENDARIO DEL DISPOSITIVO (.ICS) Y GOOGLE CALENDAR
+    // =========================================================
+    function formatICSDate(date) {
+      return date.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    }
+
+    const startDate = new Date(CONFIG.fechaInicioISO);
+    const endDate = new Date(startDate.getTime() + CONFIG.duracionHoras * 60 * 60 * 1000);
+    const eventTitle = `Boda Civil de ${CONFIG.novios}`;
+    const eventLocation = `${CONFIG.lugarNombre}, ${CONFIG.lugarCiudad}`;
+    const eventDesc = `${CONFIG.fraseEspecial} Ubicación: ${CONFIG.mapsUrl}`;
+
+    document.getElementById("googleCalLink").href =
+      `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+      `&text=${encodeURIComponent(eventTitle)}` +
+      `&dates=${formatICSDate(startDate)}/${formatICSDate(endDate)}` +
+      `&location=${encodeURIComponent(eventLocation)}` +
+      `&details=${encodeURIComponent(eventDesc)}`;
+
+    document.getElementById("downloadIcsBtn").addEventListener("click", () => {
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Boda Amairani y Eduardo//ES",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        `UID:boda-amairani-eduardo-20270327@invitacion`,
+        `DTSTAMP:${formatICSDate(new Date())}`,
+        `DTSTART:${formatICSDate(startDate)}`,
+        `DTEND:${formatICSDate(endDate)}`,
+        `SUMMARY:${eventTitle}`,
+        `LOCATION:${eventLocation}`,
+        `DESCRIPTION:${eventDesc}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Boda-Civil-Amairani-y-Eduardo.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // =========================================================
+    // CONFIRMACIÓN RSVP POR WHATSAPP
+    // =========================================================
+    document.querySelectorAll('input[name="attendance"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const attending = radio.value.startsWith("Sí") && radio.checked;
+        document.getElementById("attendeesCountWrap").style.display = attending ? "block" : "none";
+        document.getElementById("attendeesNamesWrap").style.display = attending ? "block" : "none";
+      });
+    });
+
+    document.getElementById("rsvpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const feedback = document.getElementById("rsvpFeedback");
+
+      if (!name) {
+        feedback.textContent = "Por favor escribe tu nombre o el de tu familia para confirmar.";
+        document.getElementById("guestName").focus();
+        return;
+      }
+
+      const attendanceEl = document.querySelector('input[name="attendance"]:checked');
+      const attendance = attendanceEl.value;
+      const isAttending = attendance.startsWith("Sí");
+      const count = document.getElementById("guestCount").value;
+      const attendeesNames = document.getElementById("guestAttendees").value.trim();
+      const note = document.getElementById("guestNote").value.trim();
+
+      if (isAttending && !attendeesNames) {
+        feedback.textContent = "Por favor escribe los nombres de quienes asisten para personalizar sus lugares.";
+        document.getElementById("guestAttendees").focus();
+        return;
+      }
+
+      const deadlineCheck = document.getElementById("deadlineCheck");
+      if (!deadlineCheck.checked) {
+        feedback.textContent = "Por favor marca la casilla de confirmación límite (31 de enero de 2027) antes de continuar.";
+        deadlineCheck.focus();
+        return;
+      }
+
+      let guardiansStatus = "Aún no los encuentra (0/2)";
+      if (foundAnimals.size === 2) {
+        guardiansStatus = "¡Encontró a ambos: Petirroja y Zorro! (2/2) 🐦🦊";
+      } else if (foundAnimals.size === 1) {
+        const which = foundAnimals.has("robin") ? "Petirroja 🐦" : "Zorro 🦊";
+        guardiansStatus = `Encontró 1/2 (${which})`;
+      }
+
+      let message =
+        `¡Hola Amairani y Eduardo! 🌿💜\n` +
+        `Soy *${name}*.\n` +
+        `Confirmación para su boda civil (27 de marzo): *${attendance}*`;
+
+      if (isAttending) {
+        message += `\nPersonas: *${count}*`;
+        message += `\nAsistentes (para su lugar): ${attendeesNames}`;
+      }
+
+      message += `\nGuardianes del bosque: ${guardiansStatus}`;
+
+      if (note) {
+        message += `\nMensaje: ${note}`;
+      }
+
+      feedback.textContent = "Abriendo WhatsApp con tu confirmación...";
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    // =========================================================
+    // QR DE ÁLBUM DE FOTOS COMPARTIDAS
+    // =========================================================
+    const qrContainer = document.getElementById("qrContainer");
+    const qrActionWrap = document.getElementById("qrActionWrap");
+    const albumLinkBtn = document.getElementById("albumLinkBtn");
+
+    if (CONFIG.qrImagenUrl) {
+      qrContainer.innerHTML = `<img src="${CONFIG.qrImagenUrl}" alt="Código QR para álbum de fotos compartidas" />`;
+      if (CONFIG.albumFotosUrl) {
+        albumLinkBtn.href = CONFIG.albumFotosUrl;
+        qrActionWrap.style.display = "flex";
+      }
+    } else if (CONFIG.albumFotosUrl) {
+      const qrApiUrl =
+        `https://api.qrserver.com/v1/create-qr-code/?size=280x280&color=183426&bgcolor=ffffff&data=${encodeURIComponent(CONFIG.albumFotosUrl)}`;
+      qrContainer.innerHTML = `<img src="${qrApiUrl}" alt="Código QR para álbum de fotos compartidas" />`;
+      albumLinkBtn.href = CONFIG.albumFotosUrl;
+      qrActionWrap.style.display = "flex";
+    }
+  </script>
+</body>
+</html>
